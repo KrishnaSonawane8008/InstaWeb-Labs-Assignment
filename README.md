@@ -1,58 +1,206 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AI Builds My Website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+An AI-powered website builder that helps business owners generate a
+website from a description of their business and supporting information.
 
-## About Laravel
+> **Project status:** In development. The core application structure and
+> initial user interface are being built. AI-powered website generation
+> and the remaining assignment requirements are not yet complete.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Overview
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The goal of this project is to let a business owner provide details such
+as their business name, location, social links, Google Business listing,
+and supporting files. The application will use this information as
+context to generate a website that the owner can preview and refine.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The intended workflow is:
 
-## Learning Laravel
+1.  A business owner creates an account and signs in.
+2.  They provide their business information and supporting material.
+3.  The application gathers and processes the available information.
+4.  An AI model generates website content and page sections using that
+    information.
+5.  The owner previews the generated website and can request changes to
+    individual sections.
+6.  The owner can save and publish the finished website.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+The application is intended to avoid inventing business details. If the
+supplied sources do not provide enough information, the system should
+ask the user rather than fabricate an answer.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Current technology
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+-   **Backend:** Laravel / PHP
+-   **Database:** MySQL
+-   **Frontend:** Blade templates and Tailwind CSS
+-   **Frontend build tooling:** Vite
+-   **Development mock service:** Node.js and Express
 
-## Agentic Development
+The Node.js service currently acts as a mock generation endpoint while
+the application is being developed. It is not the final AI integration.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Current implementation
 
-```bash
-composer require laravel/boost --dev
+The project currently includes work on:
 
-php artisan boost:install
+-   User registration and login using Laravel's authentication features.
+-   A protected dashboard for authenticated users.
+-   A conversation-based dashboard structure.
+-   MySQL-backed conversation metadata.
+-   A design where conversation messages and generated website data are
+    stored in JSON files.
+-   A three-part dashboard interface consisting of a conversation
+    sidebar, chat area, and website preview.
+-   A separate Node.js/Express endpoint used to simulate website
+    generation during development.
+-   An iframe-based website preview with an initial approach for
+    selecting page sections.
+
+Some of these features are still being developed and tested. The
+complete assignment workflow is not yet implemented.
+
+## Running the project locally
+
+The following assumes PHP, Composer, Node.js, npm, and MySQL are
+installed.
+
+### 1. Install PHP dependencies
+
+From the Laravel project root:
+
+``` bash
+composer install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Configure the environment
 
-## Contributing
+Copy `.env.example` to `.env` if a local `.env` file does not already
+exist:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+``` bash
+copy .env.example .env
+```
 
-## Code of Conduct
+Configure the database values in `.env` to match your local MySQL setup:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+``` dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=your_database_name
+DB_USERNAME=your_database_username
+DB_PASSWORD=your_database_password
+```
 
-## Security Vulnerabilities
+Generate the application key:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+``` bash
+php artisan key:generate
+```
 
-## License
+Run the database migrations:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+``` bash
+php artisan migrate
+```
+
+### 3. Install frontend dependencies
+
+``` bash
+npm install
+```
+
+### 4. Start the Laravel application
+
+In one terminal:
+
+``` bash
+php artisan serve
+```
+
+### 5. Start the frontend development server
+
+In another terminal:
+
+``` bash
+npm run dev
+```
+
+### 6. Start the mock generation service
+
+In a third terminal, open the mock service directory:
+
+``` bash
+cd mock-ai-server
+npm install
+npm start
+```
+
+The mock service is expected to listen at:
+
+``` text
+http://localhost:3001
+```
+
+Keep the Laravel server, Vite development server, and mock service
+running while testing the current development workflow.
+
+## Project structure
+
+A simplified view of the relevant project areas:
+
+``` text
+.
+├── app/
+│   ├── Http/Controllers/
+│   └── Models/
+├── database/
+│   └── migrations/
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+│       ├── auth/
+│       └── dashboard/
+├── routes/
+│   └── web.php
+├── storage/
+│   └── app/
+├── mock-ai-server/
+│   └── server.js
+├── .env.example
+└── README.md
+```
+
+The exact structure may evolve as development continues.
+
+## Planned work
+
+The remaining work includes:
+
+-   Complete and test the conversation and website-generation workflow.
+-   Integrate an AI model for structured website generation.
+-   Process business information and uploaded files as generation
+    context.
+-   Add editing and regeneration of individual website sections.
+-   Improve source handling and conflict resolution so unsupported
+    business details are not invented.
+-   Implement website saving and public publishing.
+-   Test the application with two real businesses and record the
+    required demonstration.
+-   Document design decisions, limitations, and future improvements in
+    `DECISIONS.md`.
+
+## Configuration and secrets
+
+Do not commit `.env`, API keys, database passwords, or other secrets to
+version control. Use `.env.example` to document the environment
+variables required to run the application, without including real
+credentials.
+
+## Notes
+
+This README describes the current development direction and
+implementation status. It should be updated as features are completed
+and verified.
